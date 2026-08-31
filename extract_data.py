@@ -2,6 +2,7 @@
 import os
 import re
 import urllib.request
+import unicodedata
 
 
 
@@ -34,6 +35,23 @@ def sanitize_path_string(text: str) -> str:
 def extract_external_links(text: str) -> list[str]:
     return re.findall(r'\[.*?\]\((https?://[^\)]+)\)', text) + re.findall(r'<(https?://[^>]+)>', text)
 
+def remove_accents(text: str) -> str:
+    """
+    Convert every accentuated character in a French (or other Latin-based) 
+    string to its non-accentuated equivalent.
+    Example: "Café à Noël" -> "Cafe a Noel"
+    """
+    # NFD = Normalization Form Decomposition: splits accented chars 
+    # into a base letter + a separate combining accent mark
+    normalized = unicodedata.normalize('NFD', text)
+    
+    # Keep only characters that are NOT combining marks (category 'Mn')
+    without_accents = ''.join(
+        char for char in normalized
+        if unicodedata.category(char) != 'Mn'
+    )
+    
+    return without_accents
 
 def get_infos_for_route(route_id: int, max_outings: int = 15) -> tuple[dict, list[dict], list[tuple[str, str]], list[str], list[int]]:
     route_data = get_route(route_id)
@@ -53,7 +71,7 @@ def get_infos_for_route(route_id: int, max_outings: int = 15) -> tuple[dict, lis
         for locale in image['locales']:
             if locale['lang'] == 'fr':
                 image_title = locale['title']
-        images.append((image['filename'], image_title))
+        images.append((image['filename'], remove_accents(image_title)))
     
 
     relates_outings_ids = []
@@ -79,7 +97,7 @@ def get_infos_for_route(route_id: int, max_outings: int = 15) -> tuple[dict, lis
             for locale in image['locales']:
                 if locale['lang'] == 'fr':
                     image_title = locale['title']
-            images.append((image['filename'], image_title))
+            images.append((image['filename'], remove_accents(image_title)))
 
     return infos, related_outings_locales, images, external_links, contains_GPX
 

@@ -115,39 +115,24 @@ class PDF(FPDF):
         self.set_fill_color(230, 240, 250)
         usable = self.w - self.l_margin - self.r_margin
         val_width = usable - key_width
+        line_h = 7
         for i, (k, v) in enumerate(rows):
             fill = (i % 2 == 0)
             y_start = self.get_y()
-            # Draw value first to determine row height
+            # Compute how many lines each cell needs at the same line height,
+            # so the row is tall enough for whichever cell wraps the most.
+            self.set_font(FONT, '', 9)
+            key_lines = self.multi_cell(key_width, line_h, k, split_only=True)
+            val_lines = self.multi_cell(val_width, line_h, v, split_only=True)
+            row_height = line_h * max(len(key_lines), len(val_lines), 1)
+            # Draw value
             self.set_xy(self.l_margin + key_width, y_start)
             self.set_font(FONT, '', 9)
-            self.multi_cell(val_width, 7, v, 1, 'L', fill)
-            y_after_val = self.get_y()
-            row_height = max(7, y_after_val - y_start)
-            # Draw key with the computed row height so both cells align
+            self.multi_cell(val_width, line_h, v, 1, 'L', fill)
+            # Draw key
             self.set_xy(self.l_margin, y_start)
             self.set_font(FONT, 'B', 9)
-            self.multi_cell(key_width, row_height, k, 1, 'L', fill)
-            self.set_xy(self.l_margin, y_start + row_height)
-
-    def two_col_table(self, rows, col1_width=60):
-        """Two-column table with multi_cell wrapping in both columns."""
-        self.set_fill_color(230, 240, 250)
-        usable = self.w - self.l_margin - self.r_margin
-        val_width = usable - col1_width
-        for i, (k, v) in enumerate(rows):
-            fill = (i % 2 == 0)
-            y_start = self.get_y()
-            # Draw value first to determine row height
-            self.set_xy(self.l_margin + col1_width, y_start)
-            self.set_font(FONT, '', 9)
-            self.multi_cell(val_width, 7, v, 1, 'L', fill)
-            y_after_val = self.get_y()
-            row_height = max(7, y_after_val - y_start)
-            # Draw key with the computed row height so both cells align
-            self.set_xy(self.l_margin, y_start)
-            self.set_font(FONT, 'B', 9)
-            self.multi_cell(col1_width, row_height, k, 1, 'L', fill)
+            self.multi_cell(key_width, line_h, k, 1, 'L', fill)
             self.set_xy(self.l_margin, y_start + row_height)
 
 
@@ -182,7 +167,7 @@ def generate_pdf(data: Any):
 
     # Duration
     pdf.section_title("Duree recommandee")
-    pdf.two_col_table(data['duration_rows'])
+    pdf.info_table(data['duration_rows'], key_width=60)
     pdf.ln(2)  # type: ignore[arg-type]
     pdf.render_bullets(data['duration_bullets'])
 

@@ -29,17 +29,17 @@ Lance cette commande depuis la racine du projet (là où se trouve `extract_data
 
 4. Analyse la liste `images`. Chaque image est un tuple `(filename, title)`. Le `title` est celui donné par l'auteur de la publication.
    - Repère les titres qui mentionnent des dangers spécifiques (ex : "crevasse", "sérac", "avalanche", "passage délicat", "corde", "échelle").
-   - Repère les titres qui décrivent des points de repère importants ou des indications d'itinéraire (ex : "départ", "col", "sommet", "caverne", "source").
+   - Repère les titres qui décrivent des points de repère importants ou des indications d'itinéraire mentionnées dans les compte rendus ou le topo de la course (ex : "départ", "col", "sommet", "caverne", "source", "longueur {n}" ou "L{n}").
    - Si tu trouves une image pertinente, mentionne son titre dans le résumé pour illustrer un point ou signaler un danger.
 
-5. Sélectionne les images les plus pertinentes (jusqu'à 20) qui illustrent les sections clés de la course, les dangers ou les points de repère. Prépare-les sous forme de liste de tuples `(filename, title)` pour le téléchargement.
+5. Sélectionne les images les plus pertinentes (jusqu'à 20 mais pas nécessairement autant) qui illustrent les sections clés de la course, les dangers ou les points de repère. Prépare-les sous forme de liste de tuples `(filename, title)` pour le téléchargement.
 
-6. Vérifie si les images ont déjà été téléchargées dans `./images/<Nom_Route>/`. Si le dossier n'existe pas ou est vide, télécharge les images avec :
+6. Tu peux ensuite télécharger les images avec :
 ```powershell
 $env:PYTHONIOENCODING="utf-8"; python -c "import sys; sys.path.insert(0, '.'); from extract_data import download_images; images = [('filename.jpg', 'Title'), ...]; route_name = 'Route_Name'; download_images(images, route_name)"
 ```
 
-7. Après avoir affiché le résumé texte, demande à l'utilisateur s'il souhaite générer un PDF. Si oui, génère le PDF en utilisant le script `generate_pdf.py` (voir la section Génération de PDF ci-dessous).
+7. Sauf si le contraire est spécifié par l'utilisateur, génère le PDF en utilisant le script `generate_pdf.py` (voir la section Génération de PDF ci-dessous).
 
 ## Format de sortie
 
@@ -93,7 +93,7 @@ Réponds avec un résumé structuré en texte brut reprenant les sections suivan
 
 ## Génération de PDF
 
-Enfin, génère un fichier PDF en écrivant le JSON dans un fichier temporaire puis en le passant à `generate_pdf.py`.
+Enfin, génère un fichier PDF en écrivant le JSON dans un fichier temporaire puis en le passant à `generate_pdf.py`. Pour le moment, le script est encore en développement donc ne supprime pas le fichier json quand tu génère le PDF.
 
 ### Comment générer
 
