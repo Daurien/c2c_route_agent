@@ -10,51 +10,40 @@ Usage:
 import sys
 import os
 import json
-import unicodedata
 from typing import Any
 import PIL.Image as PILImage
 
+import fpdf
 from fpdf import FPDF # type: ignore
 
-FONT = 'Helvetica'
-
-# Characters NOT representable in Latin-1 that Helvetica/fpdf2 cannot encode.
-# These must be replaced before the NFKD decomposition step.
-_NON_LATIN1 = {
-    '\u0153': 'oe',   # Œ -> oe
-    '\u0152': 'OE',   # Œ -> OE
-    '\u0178': 'Y',    # Ÿ -> Y
-    '\u2013': '-',    # –  en dash
-    '\u2014': '--',   # —  em dash
-    '\u2018': "'",    # '  left single quote
-    '\u2019': "'",    # '  right single quote
-    '\u201c': '"',    # "  left double quote
-    '\u201d': '"',    # "  right double quote
-    '\u2026': '...',  # …  ellipsis
-    '\u2022': '-',    # •  bullet
+# TrueType Unicode font, embedded in the PDF (subset) with a ToUnicode CMap.
+# This is what allows real UTF-8 output: accents, arrows (->), curly quotes,
+# em dashes, etc. The core PDF fonts (Helvetica/Courier) are Latin-1 only and
+# raise UnicodeEncodeError on anything outside that range, so we cannot use them.
+FONT = 'DejaVu'
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'font')
+# fpdf 1.7.x API: add_font(family, style, fname, uni=True)
+FONT_FILES = {
+    '': os.path.join(FONT_DIR, 'DejaVuSans.ttf'),
+    'B': os.path.join(FONT_DIR, 'DejaVuSans-Bold.ttf'),
+    'I': os.path.join(FONT_DIR, 'DejaVuSans-Oblique.ttf'),
+    'BI': os.path.join(FONT_DIR, 'DejaVuSans-BoldOblique.ttf'),
 }
 
 
-def strip_accents(s):
-    """Replace non-Latin-1 chars, then decompose and strip accents."""
-    if not isinstance(s, str):
-        return s
-    for bad, good in _NON_LATIN1.items():
-        s = s.replace(bad, good)
-    nfkd = unicodedata.normalize('NFKD', s)
-    return ''.join(c for c in nfkd if not unicodedata.combining(c))
-
-
-def sanitize(obj):
-    if isinstance(obj, str):
-        return strip_accents(obj)
-    if isinstance(obj, dict):
-        return {k: sanitize(v) for k, v in obj.items()}
-    if isinstance(obj, list):
-        return [sanitize(x) for x in obj]
-    if isinstance(obj, tuple):
-        return tuple(sanitize(x) for x in obj)
-    return obj
+def register_fonts(pdf):
+    """Register the Unicode font family in every style used by the document."""
+    # fpdf 1.7.x caches font metrics as a .pkl next to the TTF, and that cache
+    # stores the *absolute* TTF path. A moved/copied checkout would then fail
+    # with a confusing error at embed time, so disable the cache (mode 1).
+    fpdf.fpdf.FPDF_CACHE_MODE = 1
+    for style, path in FONT_FILES.items():
+        if not os.path.exists(path):
+            raise FileNotFoundError(
+                f'Police TTF manquante : {path}\n'
+                f'Le dossier {FONT_DIR} doit contenir les fichiers DejaVuSans-*.ttf'
+            )
+        pdf.add_font(FONT, style, path, uni=True)
 
 
 class PDF(FPDF):
@@ -111,40 +100,63 @@ class PDF(FPDF):
             self.bullet(item)
 
     def info_table(self, rows, key_width=50):
-        """Table with multi_cell wrapping in both key and value columns."""
-        self.set_fill_color(230, 240, 250)
+        """Two-column table where every row is as tall as its tallest cell.
+
+        multi_cell() cannot do this on its own: its `h` argument is the height
+        of *one line*, and it draws one bordered cell per line, so a 1-line
+        cell ends up with a 1-line box next to a 2-line cell. We therefore
+        compute the row height ourselves, draw the background/border rectangles
+        at full height, and only paint the text with multi_cell (no border).
+        """
         usable = self.w - self.l_margin - self.r_margin
         val_width = usable - key_width
         line_h = 7
+
         for i, (k, v) in enumerate(rows):
             fill = (i % 2 == 0)
-            y_start = self.get_y()
-            # Compute how many lines each cell needs at the same line height,
-            # so the row is tall enough for whichever cell wraps the most.
-            self.set_font(FONT, '', 9)
+
+            # Measure with the exact fonts used for drawing: the key is bold,
+            # so measuring it with the regular font slightly underestimates
+            # its width and can make it wrap to more lines than expected.
+            self.set_font(FONT, 'B', 9)
             key_lines = self.multi_cell(key_width, line_h, k, split_only=True)
+            self.set_font(FONT, '', 9)
             val_lines = self.multi_cell(val_width, line_h, v, split_only=True)
             row_height = line_h * max(len(key_lines), len(val_lines), 1)
-            # Draw value
-            self.set_xy(self.l_margin + key_width, y_start)
-            self.set_font(FONT, '', 9)
-            self.multi_cell(val_width, line_h, v, 1, 'L', fill)
-            # Draw key
-            self.set_xy(self.l_margin, y_start)
+
+            # Never split a row across two pages.
+            if self.get_y() + row_height > self.h - self.b_margin:
+                self.add_page()
+
+            y = self.get_y()
+
+            # Background + border spanning the full row height.
+            self.set_fill_color(230, 240, 250)
+            self.set_draw_color(180, 180, 180)
+            style = 'DF' if fill else 'D'
+            self.rect(self.l_margin, y, key_width, row_height, style)
+            self.rect(self.l_margin + key_width, y, val_width, row_height, style)
+
+            # Text only, vertically centred inside the row.
             self.set_font(FONT, 'B', 9)
-            self.multi_cell(key_width, line_h, k, 1, 'L', fill)
-            self.set_xy(self.l_margin, y_start + row_height)
+            self.set_xy(self.l_margin, y + (row_height - len(key_lines) * line_h) / 2)
+            self.multi_cell(key_width, line_h, k, 0, 'L', 0)
+
+            self.set_font(FONT, '', 9)
+            self.set_xy(self.l_margin + key_width, y + (row_height - len(val_lines) * line_h) / 2)
+            self.multi_cell(val_width, line_h, v, 0, 'L', 0)
+
+            self.set_xy(self.l_margin, y + row_height)
 
 
 def generate_pdf(data: Any):
-    data = sanitize(data)
-
     route_name = data['route_name']
     image_dir = os.path.join('.', 'images', route_name)
     output_file = os.path.join(image_dir, f'{route_name}_Synthese.pdf')
     os.makedirs(image_dir, exist_ok=True)
 
     pdf = PDF(header_text=data['header_text'])
+    register_fonts(pdf)
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=20)
 
@@ -162,20 +174,20 @@ def generate_pdf(data: Any):
         pdf.render_bullets(bullets)
 
     # Advice
-    pdf.section_title("Ce que les gens ont rate / Conseils des sorties")
+    pdf.section_title("Ce que les gens ont raté / Conseils des sorties")
     pdf.render_bullets(data['advice'])
 
     # Duration
-    pdf.section_title("Duree recommandee")
+    pdf.section_title("Durée recommandée")
     pdf.info_table(data['duration_rows'], key_width=60)
     pdf.ln(2)  # type: ignore[arg-type]
     pdf.render_bullets(data['duration_bullets'])
 
     # Gear
-    pdf.section_title("Comparaison du materiel")
+    pdf.section_title("Comparaison du matériel")
     pdf.sub_title("Ce que le topo conseille")
     pdf.render_bullets(data['gear_suggested'])
-    pdf.sub_title("Ce que les grimpeurs ont reellement utilise")
+    pdf.sub_title("Ce que les grimpeurs ont réellement utilisé")
     pdf.render_bullets(data['gear_used'])
 
     # Practical
@@ -190,7 +202,7 @@ def generate_pdf(data: Any):
     gpx_outings = data.get('gpx_outings', [])
     if gpx_outings:
         pdf.sub_title(f"Sorties avec trace GPX ({len(gpx_outings)})")
-        pdf.body_text("Ces sorties disposent d'un fichier GPX que tu peux telecharger pour visualiser le trace exact :")
+        pdf.body_text("Ces sorties disposent d'un fichier GPX que tu peux télécharger pour visualiser le tracé exact :")
         for url in gpx_outings:
             pdf.body_text(f'- {url}')
 
@@ -198,7 +210,7 @@ def generate_pdf(data: Any):
     route_steps = data.get('route_steps', [])
     if route_steps:
         pdf.add_page()
-        pdf.section_title("Description detaillee de l'itineraire")
+        pdf.section_title("Description détaillée de l'itinéraire")
         for step in route_steps:
             pdf.body_text(step)
 
@@ -209,7 +221,7 @@ def generate_pdf(data: Any):
     if images:
         pdf.add_page()
         pdf.section_title("Photos de la voie")
-        pdf.body_text("Photos les plus utiles pour comprendre la voie et anticiper les difficultes :")
+        pdf.body_text("Photos les plus utiles pour comprendre la voie et anticiper les difficultés :")
         for fname, caption in images:
             fpath = os.path.join(image_dir, fname)
             if not os.path.exists(fpath):

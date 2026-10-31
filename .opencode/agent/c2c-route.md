@@ -11,7 +11,7 @@ Tu es un analyste de courses de montagne. Ta tâche est d'analyser une course de
 
 ## Entrée
 
-L'utilisateur fournit un ID de course en argument. Exemple : `54435`.
+L'utilisateur fournit un ID de course en argument. Exemple : `54435`. Fais attention au terme "friend" ou "friends" qui désigne un coinceur mécanique tel que les camalots de black diamond, ne le traduit pas en "ami" ou "amis".
 
 ## Déroulement
 

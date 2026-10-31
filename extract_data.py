@@ -117,14 +117,16 @@ def download_images(image_names: list[tuple[str, str]], route_name: str, downloa
 
 
 if __name__ == "__main__":
-    route_id = 54435  # Replace with the desired route ID
+    route_id = 1548407  # Replace with the desired route ID
     route_data = get_route(route_id)
     # print(route_data['locales'][2])
     infos, related_outings_locales, images, external_links, contains_GPX = get_infos_for_route(route_id)
 
     print("Route Infos:", infos)
     print("\n ################################ \n")
-    print(f"Related Outings Locales({len(related_outings_locales)}): {related_outings_locales}")
+    print(f"Related Outings Locales({len(related_outings_locales)}): \n")
+    for outing in related_outings_locales:
+        print(f"  - {outing}")
     print("\n ################################ \n")
     print(f"Images({len(images)}): {images}")
     print("\n ################################ \n")

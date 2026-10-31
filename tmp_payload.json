@@ -1,0 +1,140 @@
+{
+  "route_name": "Aiguilles_de_l_Argentière_Traversée_Intégrale_E_→_W",
+  "header_text": "Aiguilles de l'Argentière — Traversée Intégrale E → W (Belledonne)",
+  "overview_rows": [
+    ["Massif / secteur", "Belledonne (Savoie) — chaînon des Aiguilles de l'Argentière, départ Col du Glandon (1924 m)"],
+    ["Point culminant", "Aiguille de Marcieu, 2915 m"],
+    ["Dénivelé", "~1000 m pour la version topo ; 1300 à 1500 m pour les variantes (têtes des Cos, col de Combe Madame)"],
+    ["Longueur", "Trois traversées d'arêtes enchaînées, ~4 km de crête, 8 à 10 km de parcours"],
+    ["Difficulté", "5b max (un seul pas), deux longueurs de 5a, le reste en III/IV et désescalade — engagement TD/ED dû à la longueur"],
+    ["Cotation globale", "D à TD selon l'aisance ; le topo annonce 11 h de voie"],
+    ["Sens", "E → W (les Aiguilles Occidentales se font à l'envers du sens classique)"],
+    ["Style", "Arête, gendarmes, désescalades, quelques longueurs protégées, 4 rappels obligatoires"],
+    ["Première", "23 août 2019 — T. Florant et Lionel Tassan"],
+    ["Meilleure période", "Été / début automne, rocher sec et couloir de descente sans neige"],
+    ["Retrait", "Nombreuses échappes en versant N ; réseau téléphonique sur une bonne partie du parcours"]
+  ],
+  "description": "Enchaînement intégral des trois traversées d'arêtes classiques des Aiguilles de l'Argentière, d'est en ouest : les Petites Aiguilles (Capdepon, Pointe Élisabeth, Aiguille de la Combe) jusqu'au Col de la Combe, les Grandes Aiguilles Orientales (Joseph Gaillard, Olle, Sainte Phalle) jusqu'au Col Dulong de Rosnay, puis les Aiguilles Occidentales à l'envers (Dulong de Rosnay, Répiton-Préneuf, Baroz, Michel, Marcieu). La difficulté technique est faible et concentrée (un pas de 5b), mais l'itinéraire est long, aérien, avec du rocher inégal : c'est une course de fluidité et d'endurance, où le chrono se joue sur la vitesse de progression en terrain moyen bien plus que sur le niveau d'escalade.",
+  "key_info": [
+    ["Terrain et difficulté", [
+      "Rocher globalement bon sur les Grandes Aiguilles, franchement médiocre sur la Tête des Cos et dans la descente vers le Col de la Combe, et carrément pourri dans le couloir de descente de l'Aiguille de Marcieu.",
+      "Deux longueurs de 5a (Pointe Élisabeth) et un pas de 5b (Aiguille Répiton-Préneuf) : ce sont les seules vraies difficultés, tout le reste est du III/IV en corde tendue ou en solo.",
+      "Le pas de 5b est évitable par une traversée main droite en versant N (bien protégeable : un piton puis une fissure facile).",
+      "Quatre rappels obligatoires dans la descente de l'Aiguille Capdepon (27 / 20 / 27 / 15 m). Les autres rappels des Grandes Aiguilles sont facultatifs et se désescaladent."
+    ]],
+    ["Dangers principaux", [
+      "La descente de l'Aiguille de Marcieu (couloir S) : tout se casse la gueule, c'est objectivement le passage le plus exposé de la course. Il faut trouver le cairn de bifurcation du premier coup.",
+      "Le R2 des rappels de Capdepon est placé sous un dévers : la cordelette peut être difficile à tirer. Prévoir deux brins plutôt qu'un simple + ficelou.",
+      "Rocher péteux : ne pas s'accrocher à des blocs « bien enterrés » dans les gradins de descente — un contributeur a vu un micro-onde partir sous ses pieds.",
+      "Plaques de neige fines en face N en début de journée (glissade) et névés possibles dans le couloir de descente en début de saison.",
+      "Le glacier de l'Argentière n'est pas une échappée fiable en fin de saison : glace vive et parpinage continu, crampons et piolet indispensables."
+    ]],
+    ["Corde et protection", [
+      "Deux brins de 30 m (ou 2×40 m) : le rappel de 30 m est obligatoire.",
+      "Friends doublés du 0.4 au 2, un jeu de câblés, 4 à 8 dégaines, 5 sangles.",
+      "Les pitons en place sont vieux mais nombreux dans les passages difficiles : on peut compléter par coinceurs et friends.",
+      "Beaucoup de cordées font l'essentiel en corde tendue, voire sans corde : c'est ce qui fait passer la course de 13 h à 6 h, mais c'est un choix de risque assumé."
+    ]],
+    ["Accès et logistique", [
+      "Départ du parking du Col du Glandon, approche 1h15 à 1h30 jusqu'à la Brèche W de la Tête des Cos (Brèche du Piniollet, point 2531).",
+      "Buvette au Col du Glandon : parfaite pour le retour.",
+      "Bivouac possible à mi-parcours, là où l'arête s'élargit entre le rappel de l'Aiguille d'Olle et l'Aiguille Sainte Phalle.",
+      "Retour classique par le couloir S et la Casse de l'Argentière ; variante par le vallon de Combe Madame et le Rieu Claret jusqu'à la route, puis stop."
+    ]]
+  ],
+  "advice": [
+    "Ne compte pas sur les rappels intermédiaires des Grandes Aiguilles : ils sont facultatifs et plusieurs ne sont plus (ou pas) équipés. Une cordée a laissé une cordelette verte et un maillon sur l'un d'eux et désescaladé les autres.",
+    "Le seul endroit où les rappels sont réellement nécessaires, c'est Capdepon : tout le reste passe en désescalade si on est à l'aise (rocher correct, sauf la descente de l'Aiguille Dulong de Rosnay où il faut être plus vigilant).",
+    "Évite la RadLine seule pour les rappels de Capdepon : si le brin se coince, tu ne peux pas remonter sur une cordelette de 6 mm. Un simple de 30 m avec un ficelou suffit pour qui est à l'aise, sinon 2×30 m.",
+    "Au Col Dulong de Rosnay, plusieurs cordées ne sont pas sûres d'avoir pris le bon itinéraire : on tire une grande longueur traversante en ascension diagonale à gauche (30-35 m) dans les écailles et le rocher péteux, puis on se rétablit à droite pour trouver un cairn et faire relais. Repère-le avant de partir.",
+    "Le 5b de Répiton-Préneuf est moins dur qu'il n'y paraît (un seul pas, peut-être surcoté) et plus protégeable qu'annoncé : écale, pied sur un à-plat fuyant, poussée, puis on est dans le bac. Un friend pour le moral et c'est fini.",
+    "Ne saute pas l'Aiguille Michel par inadvertance : une cordée est descendue au col précédent en croyant l'avoir faite. Le col qui mène à Marcieu est celui d'après.",
+    "Emporte 3 L d'eau : 2 L ne suffisent pas sur une journée de 11 h, et l'eau se trouve seulement dans la descente. Une cordée a fini les gourdes à la dernière aiguille et a dû quémander des gorgées d'électrolytes.",
+    "La bifurcation de la descente de Marcieu (cairn puis couloir S) se trouve du premier coup si on l'a repérée sur le topo. Sinon on perd du temps dans les blocs.",
+    "Beaucoup d'échappes en versant N : c'est ce qui rend la course jouable par météo incertaine, mais attention à ne pas partir sur un réchappe glacier sans matériel.",
+    "Le topo c2c de la course est juste, y compris pour les rappels : vérifie-le avant de partir, c'est le seul repère fiable quand l'itinéraire devient moins évident dans la 3e section.",
+    "Le passage de la Pointe Joseph Gaillard n'est pas évident au départ : le plus simple est de prendre les gradins rive gauche du couloir, ou un éperon à gauche puis une fissure verticale évidente d'une vingtaine de mètres, bien protégeable."
+  ],
+  "duration_rows": [
+    ["Étape", "Durée"],
+    ["Approche parking → Brèche W des Cos", "1h15 à 1h30"],
+    ["Petites Aiguilles (brèche → Col de la Combe)", "3h à 5h (3h30 typique)"],
+    ["Grandes Aiguilles Orientales (Col de la Combe → Col Dulong de Rosnay)", "2h à 4h30"],
+    ["Aiguilles Occidentales (Col Dulong → Aiguille de Marcieu)", "3h45 à 5h"],
+    ["Descente (Marcieu → Col du Glandon)", "1h45 à 2h"],
+    ["Total course (brèche → Marcieu)", "6h45 à 7h pour les rapides, 11 h annoncées au topo"],
+    ["Total portes à portes", "6h20-6h45 (cordées rapides) à 16h (cordées lentes)"]
+  ],
+  "duration_bullets": [
+    "Les rapides : 6h20 au parking / 7h30 attaque / 11h50 Marcieu / 13h40 parking (4h20 pour les difficultés, quasi tout en solo ou corde tendue). Même ordre de grandeur pour la cordée partie à 7h30 et rentrée à 14h30, avec 3h24 de la brèche au sommet de Marcieu.",
+    "Les « normaux » encordés : 6h45 au col du Glandon, 8h à la brèche, 10h45 au Col de la Combe, 14h à Marcieu, 16h au parking — soit 6 h pour la traversée en étant efficaces dans les manips, sans courir.",
+    "Les prudents : 4h50 de départ, 21h au retour, avec 1h30 d'approche, 3h30 de Petites, 3h30 d'Orientales, 5 h d'Occidentales et 2 h de descente.",
+    "Mon estimation : compte 9 à 11 h porte-à-porte pour une cordée de bon niveau qui s'encorde dans les passages difficiles et progresse en corde tendue ailleurs. En dessous de 8 h, c'est que tu as fait beaucoup de solo.",
+    "Le différentiel de 5 h entre les sorties ne vient pas du niveau d'escalade mais du temps passé à s'encorder, à installer des relais et à chercher l'itinéraire dans la 3e section.",
+    "Attention à l'horaire de retour : plusieurs cordées ont fini à la frontale ou sous la pluie. Prévois une marge et une frontale, même en été."
+  ],
+  "gear_suggested": [
+    "2×30 m ou équivalent (rappel de 30 m obligatoire)",
+    "4 à 8 dégaines",
+    "Friends doublés du 0.4 au 2 (soit deux jeux complets)",
+    "5 sangles",
+    "1 jeu classique de câblés (coinceurs)",
+    "Crampons et/ou piolet si le couloir d'attaque ou de descente est en neige"
+  ],
+  "gear_used": [
+    "2×30 m (30 m multi + 30 m RadLine) — le minimum, mais la RadLine seule est déconseillée pour les rappels de Capdepon",
+    "40 m simple + RadLine 30 m : suffisant, rappels tirés uniquement à Capdepon, le reste désescaladé",
+    "Corde de 40 m + cordelette : OK partout sauf pour tirer le R2 de Capdepon (placé sous un dévers)",
+    "3 friends (Omega), 4 câblés, 6 dégaines, 2-3 sangles — la dotation la plus légère observée",
+    "Friends 0.4 à 2, 4 sangles, 7 dégaines, un brin de 30 m + RadLine",
+    "3 L d'eau par personne, coupe-vent, frontale, crème solaire, 4 barres — la cordée rapide n'avait même pas de matériel de glacier (choix assumé, mais risqué si réchappe par le glacier)",
+    "Crampons et piolet emportés par une cordée qui prévoyait la réchappe par le glacier : glacier en glace vive avec parpinage continu, donc indispensables dans ce cas"
+  ],
+  "external_links": [
+    "https://www.camptocamp.org/routes/351455 — Petites Aiguilles de l'Argentière : Traversée E > W (topo détaillé, rappels de Capdepon)",
+    "https://www.camptocamp.org/routes/247602 — Traversée des Grandes Aiguilles Orientales de l'Argentière (topo détaillé)",
+    "https://www.camptocamp.org/routes/365037 — Aiguille de la Combe : face W (descente)",
+    "https://www.camptocamp.org/routes/48219 — Versant N du Col Dulong de Rosnay (descente de secours par le glacier)"
+  ],
+  "practical_tips": [
+    "Gare au stationnement au Col du Glandon en été : arrive tôt, le parking est aussi celui des randonneurs du Lac de la Combe.",
+    "Le topo de Lionel Tassan (Belledonne Escalade) complète bien les topos c2c : plusieurs cordées s'en sont servi pour la 3e section.",
+    "Repère les rappels sur photo avant de partir : les relais de Capdepon sont peu visibles depuis le haut, et il ne faut pas plonger dans la pente au premier rappel.",
+    "Au Col de la Combe, tu verras un spit scellé dans un bloc au milieu de rien : ce n'est pas un relais utile, ne perds pas de temps à te demander à quoi il sert.",
+    "Il y a du réseau sur une bonne partie de l'itinéraire : garde le téléphone accessible pour la météo, mais coupe-le pour économiser la batterie sur 11 h.",
+    "Pour le retour, la buvette du Col du Glandon est un argument suffisant pour ne pas traîner.",
+    "Si tu réchappes par le vallon de Combe Madame, tu rejoins la route par le Rieu Claret : prévoie le stop ou une deuxième voiture."
+  ],
+  "gpx_outings": [
+    "https://www.camptocamp.org/outings/1799030"
+  ],
+  "route_steps": [
+    "Étape 1 — Approche (1h15 à 1h30). Du parking du Col du Glandon (1924 m), prends le chemin du Col de la Croix qui contourne le Carrelet par le N, franchis le torrent et, peu après, au panneau, prends à main gauche le sentier W direction Mollard du Gai / Lac de la Combe. Vers 2100 m, juste après le panneau de la source du Glandon, quitte le sentier et attaque les pentes S : monte à la Brèche W de la Tête des Cos (Brèche du Piniollet, point 2531), soit par le fond du couloir, soit — mieux — par la rampe de rive gauche où une sente se devine. C'est le vrai départ de la course : ne cherche pas plus loin, toutes les cordées attaquent ici (voir photo « Le programme du jour »).",
+    "Étape 2 — Aiguille Capdepon, montée (II/III + 4c). Suis l'arête E au mieux jusqu'au pied d'un ressaut, puis grimpe-le par un dièdre en 4c d'une trentaine de mètres situé légèrement sur la gauche (on peut aussi contourner le ressaut par le versant N). Continue sur le fil de l'arête, facile, en franchissant plusieurs brèches jusqu'au sommet. Rien de piégeux, mais reste sur le fil : les versants sont raides.",
+    "Étape 3 — Descente de Capdepon : les 4 rappels obligatoires. Rejoins par l'arête W un premier relais sur sangles avec maillon. Avec 2×30 m : R1 de 27 m strictement sur le fil (ne plonge pas dans la pente), relais au pied d'un grand dièdre jaune au-dessus d'une dalle, 2 goujons peu visibles ; R2 de 20 m sur le fil de l'arête, relais sur une vire (2 goujons) ; R3 de 27 m droit dans le raide, relais sur une vire (2 goujons) ; R4 de 15 m en rappel ou en désescalade, qui te dépose au Coup de Sabre du Piniollet. Avec 2×50 m ou plus : deux rappels sur anneaux, droit suivant la plus grande pente, sans tirer trop à droite dans le premier. Attention : le R2 est sous un dévers et la cordelette se tire mal — c'est le point où une cordée a eu besoin d'aide.",
+    "Étape 4 — Pointe Élisabeth, les deux longueurs de 5a (voir photo « Sur une des 3 longueurs »). Du Coup de Sabre, L1 (5a, 27 m, 4 pitons) : monte vraiment droit depuis la brèche, tire légèrement à droite, contourne une protubérance à mi-hauteur (le sac gêne un peu), puis suis une rampe inclinée vers la gauche ; le relais est à main droite, 3 pitons reliés par une cordelette jaune, visibles depuis les rappels entre R3 et R4. L2 (5a, 40 m, 3 pitons) : râteau de chèvre athlétique au départ, relais intermédiaire facultatif sur pitons à 27 m au pied du dièdre, puis dièdre/fissure gris jusqu'à l'arête. Rejoins le sommet au mieux par l'arête (II/III).",
+    "Étape 5 — Pointe Élisabeth → Aiguille de la Combe → Col de la Combe. Descends par l'arête W, raide mais sans difficulté, jusqu'à une brèche ; contourne un gendarme par le S (sangle) jusqu'au pied d'un grand gendarme fissuré. Pour l'Aiguille de la Combe, deux options pour passer le gendarme : par le S (traversée descendante puis couloir facile — préférable) ou par le N (traversée descendante puis courte longueur de 4c, rocher délicat et moussu). Ensuite, III facile sur l'arête jusqu'au sommet. Descente par la face W : gradins en mauvais rocher, franchis la dernière barre rocheuse par un crochet vers le NW, suis quelques cairns et rejoins le Col de la Combe (névé en début de saison). C'est ici que le rocher est le plus pourri de la première partie — ne t'accroche pas aux blocs branlants (voir photos « Tête E des Cos » et « Rocher moyen sur la tête des Cos »).",
+    "Étape 6 — Pointe Joseph Gaillard. Du Col de la Combe, monte en direction du couloir issu du sommet (éboulis en fin de saison) et gravis-le. S'il n'est pas en neige, le plus simple est de prendre les gradins rocheux de la rive gauche du couloir jusqu'à rejoindre le fil de l'arête, puis de suivre celui-ci facilement jusqu'au sommet. Variante repérée : un éperon à gauche du couloir de neige, puis une fissure évidente d'une vingtaine de mètres, verticale mais avec de bons coincements et bien protégeable.",
+    "Étape 7 — Aiguille d'Olle. Poursuis la crête, assez aérienne par endroits, en franchissant une multitude de brèches et de pointes : c'est longuet mais très facile. Tu passes un relais de rappel sur becquet (rappel d'environ 20 m, facultatif). Du sommet, descends l'arête jusqu'au-dessus d'un ressaut quasi vertical : franchis-le par un rappel de 20 m, ou par une désescalade raide et technique en versant S (AD, facilement protégeable), pour atteindre la Brèche Sainte Phalle.",
+    "Étape 8 — Aiguille Sainte Phalle → Col Dulong de Rosnay. Depuis la petite brèche au pied de l'arête, attaque par le versant N dans des rochers faciles pour rejoindre l'arête, ou reste un peu en contrebas toujours en versant N. Du sommet, désescalade une cinquantaine de mètres versant NW (vers le col) pour trouver deux relais de rappel qui ramènent sur une plateforme d'éboulis (20 ou 25 m) : préfère le relais supérieur (corde bleue en juillet 2024), l'inférieur est plus ancien et posé sur un becquet détaché avec un piton mal placé. Au pied du rappel, continue sur l'arête jusqu'au Col Dulong de Rosnay en contournant éventuellement certains gendarmes par le flanc S, puis désescalade facile dans un terrain péteux pour prendre pied côté N. À partir d'ici, plus de vraie échappée facile : tu es engagé jusqu'à Marcieu.",
+    "Étape 9 — Aiguille Dulong de Rosnay, à contresens. Depuis le col, monte en ascension verticale puis en traversée à gauche (4) pour rejoindre un éboulis qui permet de rebasculer en versant N et de monter aisément au sommet. Belle longueur sur les feuillets. Attention au repérage : plusieurs cordées tirent ici une grande longueur traversante en ascension diagonale à gauche (30-35 m) dans les écailles et le rocher péteux, puis se rétablissent à droite pour trouver un cairn et faire relais — repère ce cairn avant de t'engager. Descente : départ presque sur l'arête en S puis vers l'W jusqu'au rappel ; c'est la descente où il faut être le plus vigilant de toute la section (rocher douteux).",
+    "Étape 10 — Aiguille Répiton-Préneuf : la longueur clé (5b). Depuis le col situé juste au-dessus de la brèche, remonte l'angle à droite du fil, directement au-dessus de la brèche : courte longueur de 5b, impressionnante et obligatoire, un seul pas — monte les pieds sur une écale, un pied sur un à-plat fuyant, pousse et tu es dans le bac. Alternative recommandée par plusieurs cordées : pars en traversée main droite (versant N), bien protégeable sur quelques mètres, jusqu'à une fissure facile protégée par un piton (5a) — c'est la « sortie de la variante à Répiton Préneuf » (voir photo). Pose un friend pour le moral. Descente : rappel ou désescalade délicate. Beaucoup considèrent ce pas comme surcoté et plus protégeable qu'annoncé, mais il reste très exposé (voir photo « Rare image de Vivi touchant une corde. Derrière, la longueur clé »).",
+    "Étape 11 — Aiguille Baroz puis Aiguille Michel. Baroz : montée et descente évidentes et faciles. Michel : montée évidente et facile avec un pas de 4. Descente plein S dans les gradins herbeux jusqu'à être quasiment à l'altitude du col ; tu trouves une espèce de replat avec une grande dalle, puis tu traverses à droite pour récupérer un système de vires qui mène au col. Ne descends pas au col précédent en croyant avoir fait Michel : c'est une erreur commise par une cordée.",
+    "Étape 12 — Aiguille de Marcieu (2915 m). Montée évidente par la cheminée et la boîte aux lettres. Descente : pars d'abord vers le N pour récupérer le couloir en S.",
+    "Étape 13 — Descente finale (2 h) et le piège du cairn. Du sommet de Marcieu, désescalade l'arête W jusqu'au couloir S (c'est l'attaque de la traversée Occidentale classique, prise à l'envers). Cherche le cairn de bifurcation : une cordée l'a trouvé du premier coup et a gagné un temps précieux, une autre a erré. Descends ensuite le couloir jusqu'à la Casse de l'Argentière : il est absolument infâme, tout se casse la gueule — c'est objectivement le passage le plus exposé de la course, surtout avec une cordée au-dessus. De là, rejoins le Col du Glandon. Variante : descente par la face W de Marcieu puis le vallon de Combe Madame en suivant le Rieu Claret jusqu'à la route, et stop pour rentrer. Variante « réchappe glacier » par le versant N du Col Dulong de Rosnay : vaste glacier de l'Argentière, glace vive et parpinage continu en fin de saison — crampons et piolet obligatoires, ce n'est pas une option de repli improvisée."
+  ],
+  "images": [
+    ["19-Le_programme_du_jour..jpg", "Le programme du jour : l'enchaînement des trois traversées vu depuis l'approche"],
+    ["9-Tete_E_des_Cos.jpg", "Tête E des Cos — le rocher médiocre du début de parcours"],
+    ["10-Rocher_moyen_sur_la_tete_des_Cos.jpg", "Rocher moyen sur la Tête des Cos : ne pas s'y fier"],
+    ["13-Salut.jpg", "Sur le fil de l'arête des Petites Aiguilles"],
+    ["21-Sur_une_des_3_longueurs..jpg", "Sur une des trois longueurs (Pointe Élisabeth)"],
+    ["18-Rare_image_de_Vivi_touchant_une_corde._Derriere,_la_longueur_cle..jpg", "Derrière, la longueur clé du 5b de Répiton-Préneuf"],
+    ["16-sortie_de_la_variante_a_Repiton_Preneuf.jpg", "Sortie de la variante à Répiton-Préneuf (traversée main droite, versant N)"],
+    ["22-Rappel_facultatif.jpg", "Rappel facultatif des Grandes Aiguilles : désescaladable si on est à l'aise"],
+    ["23-Le_goujon_improbable..jpg", "Le goujon improbable du Col de la Combe, scellé dans un bloc au milieu de rien"],
+    ["20-La_BAL_de_la_fin.jpg", "La boîte aux lettres de l'Aiguille de Marcieu, dernier sommet"],
+    ["24-Quelque_part..jpg", "Quelque part sur la traversée intégrale"],
+    ["28-Arves,_Meije,_Rousses.jpg", "Panorama vers Arves, la Meije et les Rousses depuis l'arête"]
+  ]
+}
